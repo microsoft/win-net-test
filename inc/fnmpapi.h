@@ -429,7 +429,7 @@ FnMpUpdateTaskOffload2(
     _In_opt_ const FN_OFFLOAD_OPTIONS *OffloadOptions
     )
 {
-    MINIPORT_UPDATE_TASK_OFFLOAD_IN In = {0};
+    MINIPORT_UPDATE_TASK_OFFLOAD_IN In = {FnOffloadCurrentConfig, NULL, 0, NULL};
 
     //
     // Supports shared handles only. Updates the miniport task offload state and
