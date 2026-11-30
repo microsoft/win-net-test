@@ -21,6 +21,11 @@ git submodule update --init --recursive
 - [Visual Studio](https://visualstudio.microsoft.com/downloads/)
   - Visual Studio 2022 is recommended; Visual Studio 2019 or newer is required.
   - Latest Spectre-mitigated libs (via "Individual components" section of Visual Studio Installer)
+  - For Visual Studio 2026, install the **MSVC v145 - VS 2026 C++ 14.51**
+    x64/x86 and ARM64 build tools and their Spectre-mitigated libraries. These
+    versioned components can be installed alongside the latest toolset; project
+    builds select `14.51.36231`. MSVC 14.52 is incompatible with the SDK's C XFG
+    attributes and the intrinsic declarations in WDK `10.0.28000.2526`.
 - [Windows Driver Kit](https://docs.microsoft.com/en-us/windows-hardware/drivers/download-the-wdk)
   - WDK for Windows 11, version 22H2 (version 10.0.22621.x) is recommended; WDK for Windows Server 2022 LTSC or newer is required.
 

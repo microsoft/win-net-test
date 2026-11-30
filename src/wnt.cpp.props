@@ -1,4 +1,8 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Condition="'$(VisualStudioVersion)' == '18.0'">
+    <!-- MSVC 14.52 rejects the SDK's C XFG attributes and the pinned WDK's intrinsic declarations. -->
+    <VCToolsVersion>14.51.36231</VCToolsVersion>
+  </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
       <TreatWarningAsError>true</TreatWarningAsError>

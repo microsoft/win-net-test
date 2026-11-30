@@ -37,6 +37,35 @@ jobs:
       uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3.0.0
       with:
         msbuild-architecture: x64
+    - name: Install compatible MSVC toolset
+      if: matrix.os == 2025
+      shell: PowerShell
+      run: |
+        $ErrorActionPreference = 'Stop'
+        $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+        $vs = & $vswhere -latest -products '*' -version '[18.0,19.0)' -property installationPath
+        if (!$vs) { throw 'Visual Studio 2026 was not found' }
+        $tools = "$vs\VC\Tools\MSVC\14.51.36231"
+        $required = @(
+          "$tools\bin\Hostx64\x64\cl.exe", "$tools\bin\Hostx64\arm64\cl.exe",
+          "$tools\lib\spectre\x64\libcmt.lib", "$tools\lib\spectre\arm64\libcmt.lib"
+        )
+        if (!($required | Where-Object { !(Test-Path $_) })) { return }
+        $installer = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\setup.exe"
+        $arguments = @(
+          'modify', '--installPath', "`"$vs`"", '--quiet', '--norestart',
+          '--add', 'Microsoft.VisualStudio.Component.VC.14.51.x86.x64',
+          '--add', 'Microsoft.VisualStudio.Component.VC.14.51.x86.x64.Spectre',
+          '--add', 'Microsoft.VisualStudio.Component.VC.14.51.ARM64',
+          '--add', 'Microsoft.VisualStudio.Component.VC.14.51.ARM64.Spectre'
+        )
+        $process = Start-Process $installer -ArgumentList $arguments -Wait -PassThru
+        if ($process.ExitCode -notin 0, 3010) {
+          throw "Installing MSVC 14.51 failed: $($process.ExitCode)"
+        }
+        foreach ($path in $required) {
+          if (!(Test-Path $path)) { throw "Required MSVC component is missing: $path" }
+        }
     - name: Prepare Machine
       shell: PowerShell
       run: tools/prepare-machine.ps1 -ForBuild -Verbose
