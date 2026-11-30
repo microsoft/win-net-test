@@ -445,8 +445,7 @@ WskConnectExAsync(
     // (regardless of whether the call was pended). If the call was pended, the
     // client can instead call WskConnectExCancel.
 
-    #pragma warning( suppress : 4996 )
-    Completion = ExAllocatePoolWithTag(NonPagedPoolNx, sizeof(*Completion), 'tseT');
+    Completion = ExAllocatePoolUninitialized(NonPagedPoolNx, sizeof(*Completion), 'tseT');
     if (Completion == NULL) {
         Status = STATUS_INSUFFICIENT_RESOURCES;
         goto Failure;
@@ -609,8 +608,7 @@ WskAcceptAsync(
     // On success, caller must follow up with a call to WskAcceptAwait
     // (regardless of whether the call was pended).
 
-    #pragma warning( suppress : 4996 )
-    Completion = ExAllocatePoolWithTag(NonPagedPoolNx, sizeof(*Completion), 'tseT');
+    Completion = ExAllocatePoolUninitialized(NonPagedPoolNx, sizeof(*Completion), 'tseT');
     if (Completion == NULL) {
         Status = STATUS_INSUFFICIENT_RESOURCES;
         goto Failure;
@@ -849,8 +847,7 @@ WskDisconnectAsync(
 
     // On success, caller must follow up with a call to WskDisconnectAwait,
 
-    #pragma warning( suppress : 4996 )
-    Completion = ExAllocatePoolWithTag(NonPagedPoolNx, sizeof(*Completion), 'tseT');
+    Completion = ExAllocatePoolUninitialized(NonPagedPoolNx, sizeof(*Completion), 'tseT');
     if (Completion == NULL) {
         Status = STATUS_INSUFFICIENT_RESOURCES;
         goto Failure;
@@ -1106,8 +1103,7 @@ WskSendAsync(
 
     // On success, caller must follow up with a call to WskSendAwait.
 
-    #pragma warning( suppress : 4996 )
-    Completion = ExAllocatePoolWithTag(NonPagedPoolNx, sizeof(*Completion), 'tseT');
+    Completion = ExAllocatePoolUninitialized(NonPagedPoolNx, sizeof(*Completion), 'tseT');
     if (Completion == NULL) {
         Status = STATUS_INSUFFICIENT_RESOURCES;
         goto Failure;
@@ -1413,8 +1409,7 @@ WskReceiveAsync(
 
     // On success, caller must follow up with a call to WskSendAwait.
 
-    #pragma warning( suppress : 4996 )
-    Completion = ExAllocatePoolWithTag(NonPagedPoolNx, sizeof(*Completion), 'tseT');
+    Completion = ExAllocatePoolUninitialized(NonPagedPoolNx, sizeof(*Completion), 'tseT');
     if (Completion == NULL) {
         Status = STATUS_INSUFFICIENT_RESOURCES;
         goto Failure;
@@ -1605,8 +1600,7 @@ WskSendToAsync(
     ASSERT(BufLen > 0);
 
 
-    #pragma warning( suppress : 4996 )
-    Completion = ExAllocatePoolWithTag(NonPagedPoolNx, sizeof(*Completion), 'tseT');
+    Completion = ExAllocatePoolUninitialized(NonPagedPoolNx, sizeof(*Completion), 'tseT');
     if (Completion == NULL) {
         Status = STATUS_INSUFFICIENT_RESOURCES;
         goto Failure;
