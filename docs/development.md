@@ -32,21 +32,6 @@ Run in a Visual Studio "Developer Command Prompt":
 .\tools\build.ps1
 ```
 
-GitHub CI builds use `/p:WntEnableXfg=false` to omit Undocked's XFG compiler/linker
-switches and SDK annotations, which are incompatible with some public MSVC
-versions. XFG adds function-signature checks to indirect calls; ordinary CFG,
-Spectre mitigations, static analysis, and warnings-as-errors remain enabled.
-Local builds can pass the same property directly to MSBuild when needed.
-Official (`UndockedOfficial=true`) builds retain their native XFG configuration,
-even when this property is passed. No compiler version is pinned.
-
-The x64 kernel functional tests suppress C4392 only around the WIL include on
-MSVC 14.52 and newer. WIL includes WDK `10.0.28000.2526`'s four-argument declaration
-of `__rmpadjust`, whereas the compiler expects five; the tests do not use that
-intrinsic. WIL and installed headers are unchanged. Remove the suppression when
-WIL avoids the kernel include or the supported WDK/compiler combination resolves
-the mismatch.
-
 ## Test the code
 
 The test machine must have the "artifacts" and "tools" directories from the repo, either

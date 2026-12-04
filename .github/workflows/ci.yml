@@ -41,6 +41,7 @@ jobs:
       shell: PowerShell
       run: tools/prepare-machine.ps1 -ForBuild -Verbose
     - name: Restore
+      # Public MSVC rejects the SDK's xfg_virtual annotation. Disable XFG, not ordinary CFG.
       run: msbuild wnt.sln -t:restore /p:configuration=${{ matrix.configuration }} /p:platform=${{ matrix.platform }} /p:WntEnableXfg=false
     - name: Build
       run: msbuild wnt.sln /m /p:configuration=${{ matrix.configuration }} /p:platform=${{ matrix.platform }} /p:SignMode=TestSign /p:WntEnableXfg=false
