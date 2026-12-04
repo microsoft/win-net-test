@@ -14,7 +14,8 @@
        retain their native compiler settings; ordinary CFG remains enabled everywhere. -->
   <ItemDefinitionGroup Condition="'$(WntEnableXfg)' == 'false' And '$(UndockedOfficial)' == 'false'">
     <ClCompile>
-      <PreprocessorDefinitions>$([System.String]::Copy('%(PreprocessorDefinitions)').Replace('_CONTROL_FLOW_GUARD_XFG=1;', ''))</PreprocessorDefinitions>
+      <!-- Restore semicolon separators escaped by the string property function. -->
+      <PreprocessorDefinitions>$([MSBuild]::Unescape($([System.String]::Copy('%(PreprocessorDefinitions)').Replace('_CONTROL_FLOW_GUARD_XFG=1;', ''))))</PreprocessorDefinitions>
       <AdditionalOptions>$([System.String]::Copy('%(AdditionalOptions)').Replace('/d1guard:xfg', '').Replace('/d2guardxfg', ''))</AdditionalOptions>
     </ClCompile>
     <Link>
