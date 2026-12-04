@@ -5,6 +5,8 @@
 
 #pragma once
 
+// Exclude unused COM headers whose C XFG annotations are rejected by MSVC 14.52.
+#define WIN32_LEAN_AND_MEAN
 #include <winsock2.h>
 #include <windows.h>
 #include <ws2def.h>

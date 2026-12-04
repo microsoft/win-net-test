@@ -10,16 +10,4 @@
   <!-- undocked (vs\windows.undocked.props) supplies the WDK/SDK and SourceLink packages by
        reference; versions are pinned in Directory.Packages.props. -->
   <Import Project="$(UndockedDir)vs\windows.undocked.props" />
-  <!-- Public compilers can reject the SDK's xfg_virtual annotation. Official builds
-       retain their native compiler settings; ordinary CFG remains enabled everywhere. -->
-  <ItemDefinitionGroup Condition="'$(WntEnableXfg)' == 'false' And '$(UndockedOfficial)' == 'false'">
-    <ClCompile>
-      <!-- Restore semicolon separators escaped by the string property function. -->
-      <PreprocessorDefinitions>$([MSBuild]::Unescape($([System.String]::Copy('%(PreprocessorDefinitions)').Replace('_CONTROL_FLOW_GUARD_XFG=1;', ''))))</PreprocessorDefinitions>
-      <AdditionalOptions>$([System.String]::Copy('%(AdditionalOptions)').Replace('/d1guard:xfg', '').Replace('/d2guardxfg', ''))</AdditionalOptions>
-    </ClCompile>
-    <Link>
-      <AdditionalOptions>$([System.String]::Copy('%(AdditionalOptions)').Replace('/guard:xfg', ''))</AdditionalOptions>
-    </Link>
-  </ItemDefinitionGroup>
 </Project>
