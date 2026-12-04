@@ -1,8 +1,4 @@
 <Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <PropertyGroup Condition="'$(VisualStudioVersion)' == '18.0'">
-    <!-- MSVC 14.52 rejects the SDK's C XFG attributes and the pinned WDK's intrinsic declarations. -->
-    <VCToolsVersion>14.51.36231</VCToolsVersion>
-  </PropertyGroup>
   <ItemDefinitionGroup>
     <ClCompile>
       <TreatWarningAsError>true</TreatWarningAsError>
@@ -14,4 +10,15 @@
   <!-- undocked (vs\windows.undocked.props) supplies the WDK/SDK and SourceLink packages by
        reference; versions are pinned in Directory.Packages.props. -->
   <Import Project="$(UndockedDir)vs\windows.undocked.props" />
+  <!-- Public compilers can reject the SDK's xfg_virtual annotation. Official builds
+       retain their native compiler settings; ordinary CFG remains enabled everywhere. -->
+  <ItemDefinitionGroup Condition="'$(WntEnableXfg)' == 'false' And '$(UndockedOfficial)' == 'false'">
+    <ClCompile>
+      <PreprocessorDefinitions>$([System.String]::Copy('%(PreprocessorDefinitions)').Replace('_CONTROL_FLOW_GUARD_XFG=1;', ''))</PreprocessorDefinitions>
+      <AdditionalOptions>$([System.String]::Copy('%(AdditionalOptions)').Replace('/d1guard:xfg', '').Replace('/d2guardxfg', ''))</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <AdditionalOptions>$([System.String]::Copy('%(AdditionalOptions)').Replace('/guard:xfg', ''))</AdditionalOptions>
+    </Link>
+  </ItemDefinitionGroup>
 </Project>

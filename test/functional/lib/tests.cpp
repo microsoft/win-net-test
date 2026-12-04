@@ -20,6 +20,10 @@
 #pragma warning(disable:28167)
 #pragma warning(disable:28182)
 #pragma warning(disable:6001)
+#if defined(_KERNEL_MODE) && defined(_M_X64) && _MSC_VER >= 1952
+// WIL includes the WDK's unused four-argument __rmpadjust; MSVC 14.52 expects five.
+#pragma warning(disable:4392)
+#endif
 #include <wil/resource.h>
 #pragma warning(pop)
 #pragma warning(push)
