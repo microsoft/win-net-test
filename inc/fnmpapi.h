@@ -147,7 +147,7 @@ FnMpRxEnqueue(
     _In_ DATA_FRAME *Frame
     )
 {
-    DATA_ENQUEUE_IN In = {0};
+    DATA_ENQUEUE_IN In = {};
 
     //
     // Supports shared handles.
@@ -166,7 +166,7 @@ FnMpRxFlush(
     _In_opt_ DATA_FLUSH_OPTIONS *Options
     )
 {
-    DATA_FLUSH_IN In = {0};
+    DATA_FLUSH_IN In = {};
 
     //
     // Supports shared handles.
@@ -188,7 +188,7 @@ FnMpTxFilter(
     _In_ UINT32 Length
     )
 {
-    DATA_FILTER_IN In = {0};
+    DATA_FILTER_IN In = {};
 
     //
     // Supports shared handles.
@@ -219,7 +219,7 @@ FnMpTxGetFrame(
     _Out_opt_ DATA_FRAME *Frame
     )
 {
-    DATA_GET_FRAME_IN In = {0};
+    DATA_GET_FRAME_IN In = {};
     FNMPAPI_STATUS Result;
 
     //
@@ -260,7 +260,7 @@ FnMpTxSetFrame(
     _In_ DATA_FRAME *Frame
     )
 {
-    DATA_SET_FRAME_IN In = {0};
+    DATA_SET_FRAME_IN In = {};
 
     //
     // Updates the contents of a captured NBL (Index) and NB (SubIndex).
@@ -280,7 +280,7 @@ FnMpTxDequeueFrame(
     _In_ UINT32 FrameIndex
     )
 {
-    DATA_DEQUEUE_FRAME_IN In = {0};
+    DATA_DEQUEUE_FRAME_IN In = {};
 
     //
     // Dequeues a packet from the TX queue and appends it to the completion
@@ -329,7 +329,7 @@ FnMpSetMtu(
     _In_ UINT32 Mtu
     )
 {
-    MINIPORT_SET_MTU_IN In = {0};
+    MINIPORT_SET_MTU_IN In = {};
 
     //
     // Supports shared handles only. Updates the miniport MTU and requests
@@ -389,7 +389,7 @@ FnMpOidCompleteRequest(
     _In_ UINT32 InformationBufferLength
     )
 {
-    OID_COMPLETE_REQUEST_IN In = {0};
+    OID_COMPLETE_REQUEST_IN In = {};
 
     //
     // Supports exclusive handles only. Completes an OID request previously pended
